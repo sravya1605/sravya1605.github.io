@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dogiparthy Lakshmi Sravya — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F5F0;
+    --ink: #1A1A18;
+    --muted: #6B6B65;
+    --accent: #2D5BE3;
+    --card: #FFFFFF;
+    --border: #E2DED6;
+    --tag-bg: #EEF1FC;
+    --tag-text: #2D5BE3;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-name { font-family: 'DM Serif Display', serif; font-size: 17px; letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 400; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* LAYOUT */
+  main { max-width: 780px; margin: 0 auto; padding: 0 2rem; }
+
+  section { padding: 5rem 0 0; }
+
+  /* HERO */
+  #hero { padding-top: 8rem; padding-bottom: 3rem; }
+  .hero-label {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.2rem;
+    opacity: 0; animation: fadeUp 0.6s 0.1s forwards;
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.6rem, 6vw, 3.8rem);
+    line-height: 1.1; letter-spacing: -0.03em;
+    margin-bottom: 1.4rem;
+    opacity: 0; animation: fadeUp 0.6s 0.25s forwards;
+  }
+  .hero-bio {
+    font-size: 17px; color: var(--muted); max-width: 560px;
+    opacity: 0; animation: fadeUp 0.6s 0.4s forwards;
+    margin-bottom: 2rem;
+  }
+  .hero-links {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.6s 0.55s forwards;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 20px; border-radius: 6px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    transition: all 0.2s; cursor: pointer; border: none;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #1e45c4; }
+  .btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+  .btn-outline:hover { border-color: var(--ink); background: #fff; }
+
+  /* SECTION HEADER */
+  .sec-header {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .card:hover { border-color: #c8c4bc; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
+  .card-title { font-weight: 500; font-size: 16px; }
+  .card-date { font-size: 13px; color: var(--muted); }
+  .card-role { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 0.75rem; }
+  .card-body { font-size: 14px; color: var(--muted); }
+  .card-body ul { padding-left: 1.2rem; }
+  .card-body li { margin-bottom: 0.3rem; }
+
+  /* PROJECT CARDS */
+  .proj-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .proj-card:hover { border-color: #c8c4bc; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .proj-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+  .proj-title { font-weight: 500; font-size: 16px; }
+  .proj-link { font-size: 13px; color: var(--accent); text-decoration: none; }
+  .proj-link:hover { text-decoration: underline; }
+  .proj-desc { font-size: 14px; color: var(--muted); margin-bottom: 0.9rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; font-weight: 500; background: var(--tag-bg); color: var(--tag-text); padding: 3px 10px; border-radius: 20px; }
+
+  /* SKILLS */
+  .skill-group { margin-bottom: 1.25rem; }
+  .skill-group-name { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 0.5rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag { font-size: 13px; color: var(--muted); background: #F0EDE8; padding: 4px 12px; border-radius: 20px; }
+
+  /* CONTACT */
+  #contact { padding-bottom: 5rem; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .contact-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); text-decoration: none; }
+  .contact-item:hover { color: var(--accent); }
+  .contact-icon { font-size: 18px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 2rem;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1.2rem; }
+    main { padding: 0 1.25rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Sravya</span>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-label">Computer Science Student &amp; Web Developer</p>
+    <h1 class="hero-name">Dogiparthy<br>Lakshmi Sravya</h1>
+    <p class="hero-bio">
+      Final-year B.Tech student at SRM University AP (GPA 9.2/10) with hands-on experience in responsive web development, Agile project workflows, and digital product management. Based in Guntur, India.
+    </p>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="https://github.com/sravya1605" target="_blank">GitHub ↗</a>
+      <a class="btn btn-outline" href="mailto:sravyadogiparthy@gmail.com">Get in touch</a>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="sec-header">Experience</p>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">RealPage</span>
+        <span class="card-date">Nov 2025 – Present</span>
+      </div>
+      <p class="card-role">Engineering Intern — RUM Product · Hyderabad</p>
+      <div class="card-body">
+        <ul>
+          <li>Participated in Agile sprint cycles, documented action items, and maintained task backlogs to keep priorities clear across the team.</li>
+          <li>Worked with stakeholders to define KPIs and success metrics for data validation workflows.</li>
+          <li>Built API test workflows using Python and Postman, verifying endpoint behavior, data integrity, and error handling.</li>
+          <li>Contributed to defect documentation and root cause analysis across cross-functional collaborators.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Skolar</span>
+        <span class="card-date">2024</span>
+      </div>
+      <p class="card-role">AI/ML Intern · Remote</p>
+      <div class="card-body">
+        <ul>
+          <li>Worked on AI/ML projects applying Python and data processing techniques to build intelligent solutions.</li>
+          <li>Collaborated with a remote team, contributing to documentation and structured project delivery workflows.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Edunet Foundation</span>
+        <span class="card-date">Mar 2025</span>
+      </div>
+      <p class="card-role">Application Development Intern · Remote</p>
+      <div class="card-body">
+        <ul>
+          <li>Developed Python-based application components using OOP principles and clean code practices.</li>
+          <li>Took meeting notes, documented decisions, and tracked milestones in a collaborative team environment.</li>
+          <li>Investigated and resolved application failures through root cause analysis.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="sec-header">Projects</p>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <span class="proj-title">Personal Portfolio Website</span>
+        <a class="proj-link" href="https://github.com/sravya1605/portfolio-site_sravya" target="_blank">GitHub ↗</a>
+      </div>
+      <p class="proj-desc">Fully responsive portfolio site built from scratch with HTML5, CSS3, and JavaScript. Managed the complete content lifecycle from information architecture through deployment, with iterative cross-device testing.</p>
+      <div class="tags">
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS3</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Responsive Design</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <span class="proj-title">Smart Attendance System</span>
+        <a class="proj-link" href="https://github.com/sravya1605/Smart-Attendance-System" target="_blank">GitHub ↗</a>
+      </div>
+      <p class="proj-desc">JavaScript-powered web app with a real-time dashboard, role-based content display, and dynamic data updates. Managed the full project backlog — tasks, acceptance criteria, and iterative feedback cycles.</p>
+      <div class="tags">
+        <span class="tag">JavaScript</span>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">Agile</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <span class="proj-title">Sheets LLM Automation</span>
+        <a class="proj-link" href="https://github.com/sravya1605/sheets-llm-automation" target="_blank">GitHub ↗</a>
+      </div>
+      <p class="proj-desc">JavaScript automation tool integrating the Google Sheets API to streamline recurring data update workflows, reducing manual effort in content and data management operations.</p>
+      <div class="tags">
+        <span class="tag">JavaScript</span>
+        <span class="tag">Google Sheets API</span>
+        <span class="tag">Automation</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <span class="proj-title">Dinner Recommendation App</span>
+        <a class="proj-link" href="https://github.com/sravya1605/Dinner-Recommendation-app" target="_blank">GitHub ↗</a>
+      </div>
+      <p class="proj-desc">Interactive web application built with TypeScript featuring dynamic content rendering and personalized recommendations with a clean, responsive interface.</p>
+      <div class="tags">
+        <span class="tag">TypeScript</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">CSS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="sec-header">Skills</p>
+    <div class="skill-group">
+      <p class="skill-group-name">Web Development</p>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">JavaScript (ES6+)</span><span class="skill-tag">TypeScript</span><span class="skill-tag">Responsive Design</span><span class="skill-tag">Figma (basic)</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-name">Digital Product &amp; Content Management</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Backlog Management</span><span class="skill-tag">User Story Writing</span><span class="skill-tag">KPI Definition</span><span class="skill-tag">CMS Concepts</span><span class="skill-tag">Feature Prioritization</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-name">Agile &amp; Project Practices</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Agile/Scrum</span><span class="skill-tag">Sprint Planning</span><span class="skill-tag">Meeting Documentation</span><span class="skill-tag">Cross-Functional Collaboration</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-name">Backend &amp; Tools</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span><span class="skill-tag">FastAPI</span><span class="skill-tag">REST APIs</span><span class="skill-tag">Postman</span><span class="skill-tag">MySQL</span><span class="skill-tag">Git</span><span class="skill-tag">Docker</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="sec-header">Contact</p>
+    <div class="contact-grid">
+      <a class="contact-item" href="mailto:sravyadogiparthy@gmail.com">
+        <span class="contact-icon">✉</span> sravyadogiparthy@gmail.com
+      </a>
+      <a class="contact-item" href="tel:8008015672">
+        <span class="contact-icon">✆</span> 8008015672
+      </a>
+      <a class="contact-item" href="https://github.com/sravya1605" target="_blank">
+        <span class="contact-icon">⌥</span> github.com/sravya1605
+      </a>
+      <a class="contact-item" href="#">
+        <span class="contact-icon">◎</span> Guntur, Andhra Pradesh
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Dogiparthy Lakshmi Sravya &nbsp;·&nbsp; B.Tech Computer Science, SRM University AP &nbsp;·&nbsp; 2026
+</footer>
+
+</body>
+</html>
