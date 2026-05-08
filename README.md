@@ -1,4 +1,4 @@
-# Dogiparthy Lakshmi Sravya — Portfolio
+# Dogiparthy Lakshmi Sravya — Portfolio 
 
 Personal portfolio website built with HTML5, CSS3, and JavaScript.
 
